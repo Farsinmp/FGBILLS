@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+Users
+{% endblock %}
+
+{% block content %}
+
+<div class="card-body">
+
+    <div class="d-flex justify-content-between mb-3">
+
+        <h5>System Users</h5>
+
+        <a href="{% url 'add_user' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Add User
+        </a>
+
+    </div>
+
+    <table class="table table-striped">
+
+        <thead>
+
+            <tr>
+
+                <th>Username</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for user in users %}
+
+            <tr>
+
+                <td>{{ user.username }}</td>
+
+                <td>{{ user.first_name }} {{ user.last_name }}</td>
+
+                <td>{{ user.email }}</td>
+
+                <td>
+
+                    {% if user.is_superuser %}
+
+                        <span class="badge bg-danger">
+                            Admin
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-primary">
+                            Staff
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if user.is_active %}
+
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+                            Disabled
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="{% url 'edit_user' user.id %}"
+                       class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                
+                    {% if user != request.user %}
+                    <a href="{% url 'delete_user' user.id %}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this user?');">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                    {% endif %}
+                
+                </td>
+
+            </tr>
+
+        {% empty %}
+
+            <tr>
+
+                <td colspan="6" class="text-center">
+                    No users found.
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

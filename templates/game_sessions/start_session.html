@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+Start Session
+{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4">
+    Start New Session
+</h3>
+
+<div class="alert alert-primary mb-4">
+
+    <strong>Station :</strong>
+
+    {{ station.name }}
+
+</div>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Customer Name</label>
+        {{ form.customer_name }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Package</label>
+
+        <select
+            name="package"
+            id="packageSelect"
+            class="form-select">
+
+            {% for package in form.fields.package.queryset %}
+
+            <option
+                value="{{ package.id }}"
+                data-price="{{ package.price }}">
+
+                {{ package.device_type }} - {{ package.duration }} Minutes
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">Players</label>
+    
+        <select
+            id="playerSelect"
+            name="players"
+            class="form-select">
+    
+            {% for fee in controller_fees %}
+    
+            <option
+                value="{{ fee.players }}"
+                data-fee="{{ fee.fee }}">
+    
+                {{ fee.players }} Player{{ fee.players|pluralize }}
+    
+            </option>
+    
+            {% endfor %}
+    
+        </select>
+    
+    </div>
+        <div class="d-flex justify-content-between mb-3">
+
+          <span>Package Price</span>
+     
+          <strong id="packagePrice">
+            ₹0
+          </strong>
+    
+        </div>
+            <div class="d-flex justify-content-between mb-3">
+
+                <span>Controller Fee</span>
+
+                <strong id="controllerFee">
+                    ₹0
+                </strong>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between">
+
+                <h5>Total</h5>
+
+                <h5 id="totalPrice">
+                    ₹0
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <button type="submit" class="btn btn-primary">
+        Start Session
+    </button>
+    
+    </form>
+
+</form>
+{% load static %}
+
+<script src="{% static 'js/start_session.js' %}"></script>
+{% endblock %}

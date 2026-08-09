@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block back_button %}
+
+<button
+    type="button"
+    class="btn btn-secondary ms-2"
+    onclick="history.back()">
+
+    <i class="bi bi-arrow-left"></i>
+    Back
+
+</button>
+
+{% endblock %}
+
+
+{% block page_title %}
+Stations
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>🖥️ Stations</h2>
+
+    <a href="{% url 'station_add' %}"
+       class="btn btn-primary">
+       + Add Station
+   </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body p-0">
+
+        <table class="table table-dark table-hover mb-0 align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Device</th>
+                    <th>Status</th>
+                    <th width="180">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for station in stations %}
+
+                <tr>
+
+                    <td>{{ station.name }}</td>
+
+                    <td>{{ station.device_type }}</td>
+
+                    <td>
+
+                        {% if station.status == "Available" %}
+
+                            <span class="badge bg-primary">
+                                Available
+                            </span>
+
+                        {% elif station.status == "Running" %}
+
+                            <span class="badge bg-success">
+                                Running
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Maintenance
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'station_edit' station.id %}"
+                            class="btn btn-warning btn-sm">
+                             Edit
+                        </a>
+                        <a href="{% url 'station_delete' station.id %}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this station?')">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center py-4">
+                        No stations found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+Settings
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Settings
+</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <a href="{% url 'package_list' %}" class="text-decoration-none text-dark">
+
+            <div class="card h-100">
+
+                <div class="card-body text-center">
+
+                    <h1>🎮</h1>
+
+                    <h4>Packages</h4>
+
+                    <p>
+                        Manage package prices
+                    </p>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <a href="{% url 'controller_fee_list' %}" class="text-decoration-none">
+
+            <div class="card h-100">
+
+                <div class="card-body text-center">
+
+                    <h1>🎯</h1>
+
+                    <h4>Controller Fee</h4>
+
+                    <p>
+                        Manage extra controller charges
+                    </p>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card h-100">
+
+            <div class="card-body text-center">
+
+                <h1>🏢</h1>
+
+                <h4>Business</h4>
+
+                <p>
+                    Coming Soon
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'station_list' %}" class="text-decoration-none">
+            <div class="card h-100">
+                <div class="card-body text-center">
+    
+                    <h1>🖥️</h1>
+    
+                    <h4>Stations</h4>
+    
+                    <p>
+                        Manage gaming stations
+                    </p>
+    
+                </div>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

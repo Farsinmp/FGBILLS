@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+{{ title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                <h4>
+
+                    {{ title }}
+
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Players
+
+                        </label>
+
+                        {{ form.players }}
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Extra Fee
+
+                        </label>
+
+                        {{ form.fee }}
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
+                        Save
+
+                    </button>
+
+                    <a href="{% url 'controller_fee_list' %}"
+                       class="btn btn-secondary">
+
+                        Cancel
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block back_button %}
+
+<button
+    type="button"
+    class="btn btn-secondary ms-2"
+    onclick="history.back()">
+
+    <i class="bi bi-arrow-left"></i>
+    Back
+
+</button>
+
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="summary-card running">
+            <h6>🟢 Running</h6>
+            <h1>{{ running }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="summary-card available">
+            <h6>⚪ Available</h6>
+            <h1>{{ available }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="summary-card maintenance">
+            <h6>🔧 Maintenance</h6>
+            <h1>{{ maintenance }}</h1>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+{% for station in stations %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+    <div class="station-card">
+
+        <h5>
+            🎮 {{ station.name }}
+        </h5>
+
+        {% if station.status == "Available" %}
+
+            <span class="badge bg-primary">
+                Available
+            </span>
+
+            <p class="mt-4">
+                Ready for New Session
+            </p>
+
+            <a href="{% url 'start_session' station.id %}"
+               class="btn btn-primary w-100">
+                Start Session
+            </a>
+
+        {% endif %}
+
+        {% if station.status == "Running" and station.current_session %}
+
+            <span class="badge bg-success">
+                Running
+            </span>
+
+            <div class="mt-4">
+
+                <p>
+                    👤 {{ station.current_session.customer_name }}
+                </p>
+
+                <p>
+                    ⏱
+                    <span
+                        class="countdown"
+                        data-end="{{ station.current_session.expected_end_time|date:'c' }}">
+                        Loading...
+                    </span>
+                </p>
+
+                <p>
+                    💰 ₹{{ station.current_session.total_amount }}
+                </p>
+
+                <p>
+                    ➕ Controller Fee ₹{{ station.current_session.controller_fee }}
+                </p>
+
+            </div>
+
+            <div class="d-grid gap-2">
+
+                <a href="{% url 'end_session' station.current_session.id %}"
+                   class="btn btn-danger">
+                    End
+                </a>
+
+            </div>
+
+            <div class="dropdown mt-2">
+
+                <button
+                    class="btn btn-success dropdown-toggle w-100"
+                    type="button"
+                    data-bs-toggle="dropdown">
+
+                    ➕ Extend Session
+
+                </button>
+
+                <ul class="dropdown-menu w-100">
+
+                    <li>
+                        <a class="dropdown-item"
+                           href="{% url 'extend_session' station.current_session.id 15 %}">
+                            +15 Minutes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           href="{% url 'extend_session' station.current_session.id 30 %}">
+                            +30 Minutes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           href="{% url 'extend_session' station.current_session.id 60 %}">
+                            +1 Hour
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
